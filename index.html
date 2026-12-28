@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocal Booth</title>
+<meta name="description" content="A private vocal recording studio. Record over your beat with autotune, EQ, compression and reverb. Songs stay on your device.">
+<meta name="theme-color" content="#15161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vocal Booth">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<!-- Song library -->
+<section id="library" class="screen">
+  <div class="lib-top">
+    <div class="brand"><span class="dot"></span>Vocal Booth</div>
+    <p class="lib-sub">Your private studio. Songs and recordings stay on this device. No account, no uploads.</p>
+    <div class="lib-actions">
+      <button id="newSong" class="primary">New song</button>
+      <label class="btn">Restore a backup<input id="restoreFile" type="file" accept=".booth,application/octet-stream" hidden></label>
+    </div>
+  </div>
+  <div id="songList" class="song-list"></div>
+  <div id="storageNote" class="storage-note"></div>
+  <p class="foot">Vocal Booth <span id="verLabel"></span></p>
+</section>
+
+<!-- Studio -->
+<section id="studio" class="screen" hidden>
+  <header id="top">
+    <div class="row r1">
+      <button id="backBtn" class="ghost" title="Back to songs" aria-label="Back to songs">&#8249; Songs</button>
+      <input id="songName" class="song-name" aria-label="Song name" maxlength="60">
+      <div class="spacer"></div>
+      <button id="undoBtn" class="ghost icon" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
+      <button id="redoBtn" class="ghost icon" title="Redo (Ctrl+Y)" aria-label="Redo">&#8631;</button>
+      <button id="exportBtn" class="primary">Export</button>
+    </div>
+    <div class="row r2">
+      <div class="transport">
+        <button id="toStart" class="tbtn" title="Back to start (Home)" aria-label="Back to start">&#9198;</button>
+        <button id="playBtn" class="tbtn play" title="Play / stop (Space)" aria-label="Play">&#9654;</button>
+        <button id="recBtn" class="tbtn rec" title="Record (R)" aria-label="Record"><span></span></button>
+      </div>
+      <div id="clock" class="clock"><b id="clockBars">1.1</b><small id="clockTime">0:00.0</small></div>
+      <label class="field">BPM <input id="bpm" type="number" min="40" max="240" step="1"></label>
+      <button id="tapBtn" class="chip hide-phone" title="Tap the beat to set the tempo">Tap</button>
+      <label class="field hide-phone">Key <select id="keySel"></select></label>
+      <select id="scaleSel" class="hide-phone" aria-label="Scale"></select>
+      <div class="toggles">
+        <button id="metBtn" class="chip" aria-pressed="false" title="Metronome click">Click</button>
+        <select id="countSel" class="chip-sel" title="Count-in before recording" aria-label="Count-in">
+          <option value="0">No count-in</option><option value="1">Count-in 1 bar</option><option value="2">Count-in 2 bars</option>
+        </select>
+        <button id="loopBtn" class="chip" aria-pressed="false" title="Loop the marked range (L)">Loop</button>
+        <button id="punchBtn" class="chip" aria-pressed="false" title="Only record inside the marked range">Punch</button>
+        <button id="monBtn" class="chip" aria-pressed="false" title="Hear your mic through the effects (use headphones)">Hear me</button>
+      </div>
+      <div class="inmeter" title="Mic level"><i id="inMeter"></i><span id="inClip"></span></div>
+    </div>
+  </header>
+
+  <div id="workArea">
+    <div class="toolbar">
+      <button id="addVocal" class="chip">+ Vocal track</button>
+      <label class="chip">+ Import beat<input id="importFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden></label>
+      <span class="sep"></span>
+      <button id="splitBtn" class="chip" title="Split clip at playhead (S)">Split</button>
+      <button id="dupBtn" class="chip" title="Duplicate clip (Ctrl+D)">Duplicate</button>
+      <button id="delBtn" class="chip" title="Delete clip (Delete)">Delete</button>
+      <span class="sep"></span>
+      <button id="snapBtn" class="chip" aria-pressed="true" title="Snap clips to the beat grid">Snap</button>
+      <button id="zoomOut" class="chip icon" aria-label="Zoom out">&minus;</button>
+      <button id="zoomIn" class="chip icon" aria-label="Zoom in">+</button>
+    </div>
+    <div class="tl-wrap">
+      <div class="ruler-row"><div class="corner"></div><canvas id="ruler"></canvas></div>
+      <div id="tracksArea">
+        <div id="heads"></div>
+        <div id="lane"><canvas id="cv"></canvas></div>
+      </div>
+      <div class="hs-row"><div class="corner"></div><div id="hscroll"><div id="hspace"></div></div></div>
+    </div>
+    <p id="emptyHint" class="empty-hint" hidden>Import a beat, then press the red button to record. Drag on the ruler to mark a loop range.</p>
+  </div>
+
+  <section id="inspector">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" class="panel"></div>
+  </section>
+</section>
+
+<div id="modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><div id="modalBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<div id="updateBar" class="update-bar" hidden>A new version of Vocal Booth is ready. <button id="updateNow" class="primary">Reload</button></div>
+
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
